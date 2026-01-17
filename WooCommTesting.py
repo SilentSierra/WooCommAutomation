@@ -18,6 +18,7 @@ products = wcapi.get("products", params={"per_page": 5}).json()
 #per_page is effectively the i iterator
 
 for item in products:
+    #making sure to reset values
     tags = None
     animals = None
     categories = None
@@ -25,7 +26,11 @@ for item in products:
     animalsFlag = False
     categoriesFlag = False
 
-    attributes = item.get("attributes") #get attributes
+    #grabs set of all attributes for product
+    attributes = item.get("attributes")
+
+    #checks whether any of the attributes are for tags, and if so, stores them and sets flag to true
+    #does this for each attribute we care about individually
     for attribute in attributes:
         if(tagsFlag == False):
             if("PythonTags" in attribute.values()):
@@ -43,12 +48,13 @@ for item in products:
 
         if(categoriesFlag == False):
             if("Animals" in attribute.values()):
-                categories = attribute.get("options", "(no tags)")
+                categories = attribute.get("PythonCategories", "(no tags)")
                 categoriesFlag = True
             else:
                 categoriesFlag = None
 
-
+    #prints out all the core data of the product, as well as the attributes for them
+    #(if we wanna print out all list items not as a list but still in one line, then do *tags)
     print(
         item.get("name", "(no surname"), ", ",
         item.get("id", "(no firstname)"), ", ",
@@ -58,12 +64,8 @@ for item in products:
         ", categories: ", categories
     )
 
-    #if attributes:
-    #    for attribute in attributes:
-    #        print(attribute)
 
-
-    # testing basic remote updating of product data
+# testing basic remote updating of product data
 #data = {"regular_price": "7.00"}
 #wcapi.put("products/947", data)
 #print("New price for product is", data["regular_price"])
@@ -71,8 +73,8 @@ for item in products:
 
 #custom data to fill products with
 #possible_tags have everything that'll be in these, bc its mimicking whatll be taken in from Lightspeed
-possible_categories = ["oil", "bracelet", "crystal"]
-possible_animals = ["frog"]
+animalsLibrary = ["Frog"]
+categoriesLibrary = ["Crystal", "Oil", "Bracelet"]
 
 
         
